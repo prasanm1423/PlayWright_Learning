@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1: Your First Playwright Test (TypeScript)</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --text: #1a1a1a;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --card-bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f172a;
+      --text: #f8fafc;
+      --accent: #3b82f6;
+      --border: #334155;
+      --card-bg: #1e293b;
+    }
+  }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; max-width: 700px; margin: 0 auto; padding: 1.5rem; }
+  h1 { font-size: 1.8rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+  h2 { font-size: 1.25rem; margin-top: 1.5rem; color: var(--accent); }
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin: 1rem 0; }
+  code { background: var(--border); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--card-bg); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; overflow-x: auto; font-family: ui-monospace, monospace; }
+  .quiz { background: var(--card-bg); border: 2px solid var(--accent); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .answer { font-weight: bold; color: var(--accent); }
+  .ts { color: #0066cc; }
+</style>
+</head>
+<body>
+  <h1>Lesson 1: Your First Playwright Test (TypeScript)</h1>
+
+  <div class="card">
+    <p><strong>Goal:</strong> Create and run a TypeScript Playwright test with proper typing.</p>
+    <p><strong>Time:</strong> ~10 minutes</p>
+  </div>
+
+  <h2>Installation (2 minutes)</h2>
+  <pre>npm init -y
+npm install -D @playwright/test typescript ts-node
+npx playwright install
+npx playwright test --init</pre>
+  <p>Playwright will create <code>playwright.config.ts</code> and install browsers.</p>
+
+  <h2>The Test Structure (TypeScript)</h2>
+  <div class="card">
+    <p class="ts">import { test, expect } from '@playwright/test';</p>
+    <pre><code>test('opens example.com and checks title', async ({ page }) => {
+  await page.goto('https://example.com');
+  await expect(page).toHaveTitle(/Example/)
+});</code></pre>
+  </div>
+
+  <h2>TypeScript-Specific Patterns</h2>
+  <ul>
+    <li><strong>Imports:</strong> <code>import { test, expect } from '@playwright/test'</code> - Typed fixtures</li>
+    <li><strong>Async/Await:</strong> All Playwright operations are async</li>
+    <li><strong>Named exports:</strong> <code>test</code> and <code>expect</code> are typed assertion helpers</li>
+  </ul>
+
+  <h2>Your Turn</h2>
+  <div class="quiz">
+    <p>Create <code>tests/example.spec.ts</code>:</p>
+    <pre><code>import { test, expect } from '@playwright/test';
+
+test('example.com has correct title', async ({ page }) => {
+  await page.goto('https://example.com');
+  await expect(page).toHaveTitle(/Example Domain/);
+});</code></pre>
+    <p>Run it: <code>npx playwright test</code></p>
+  </div>
+
+  <h2>TypeScript Types You Get</h2>
+  <div class="card">
+    <p>The <code>{ page }</code> fixture is fully typed! You get:</p>
+    <ul>
+      <li>Autocomplete for all <code>page.*</code> methods</li>
+      <li>Type errors if you call wrong methods</li>
+      <li>Parameter types for all arguments</li>
+    </ul>
+    <p><strong>Behind the scenes:</strong> <code>page</code> is typed as <code>Page</code> from <code>@playwright/test</code></p>
+  </div>
+
+  <h2>Check Your Understanding</h2>
+  <div class="quiz">
+    <p><strong>Quiz: What happens if the page title takes 3 seconds to appear?</strong></p>
+    <p class="answer">Answer: Playwright's auto-waiting retries until timeout (default 5s). TypeScript won't help here - that's Playwright's magic!</p>
+  </div>
+
+  <div class="card">
+    <p>💡 <strong>Key Insight:</strong> TypeScript + Playwright = type-safe, auto-waiting element interactions. No more race conditions.</p>
+  </div>
+
+  <p><a href="file://./reference/0001-playwright-core-glossary.html">← Back to Glossary</a></p>
+  <p><a href="javascript:void(0)" onclick="alert('Next lesson: locators and element interactions with TypeScript typings')">Lesson 2: Locators →</a></p>
+  <p><em>Ask me questions about this TypeScript lesson!</em></p>
+</body>
+</html>

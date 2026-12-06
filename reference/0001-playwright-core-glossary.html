@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playwright Core Glossary</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --text: #1a1a1a;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --card-bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f172a;
+      --text: #f8fafc;
+      --accent: #3b82f6;
+      --border: #334155;
+      --card-bg: #1e293b;
+    }
+  }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  h1 { font-size: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+  h2 { font-size: 1.55rem; margin-top: 2rem; color: var(--accent); }
+  .term-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  dt { font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+  dd { margin-left: 0; margin-top: 0.5rem; }
+  code { background: var(--border); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--card-bg); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; overflow-x: auto; }
+</style>
+</head>
+<body>
+  <h1>Playwright Core Glossary (The 20% That Gives 80% Results)</h1>
+  <p>Your master reference for the fundamental concepts of Playwright testing.</p>
+
+  <div class="term-card">
+    <dt>Browser / Context / Page</dt>
+    <dd>
+      <strong>Browser:</strong> Instance of Chromium, Firefox, or WebKit.<br>
+      <strong>BrowserContext:</strong> An isolated incognito-like session within a browser.<br>
+      <strong>Page:</strong> A single tab or window inside a context where tests interact with DOM elements.
+    </dd>
+  </div>
+
+  <div class="term-card">
+    <dt>Locators (<code>page.locator()</code>)</dt>
+    <dd>
+      The core abstraction for finding elements on a page. Locators are <em>strict</em> (throw if multiple elements match unless handled) and <em>auto-wait</em> for elements to be actionable before performing actions.
+      <pre><code>const submitBtn = page.locator('button[type="submit"]');
+await submitBtn.click();</code></pre>
+    </dd>
+  </div>
+
+  <div class="term-card">
+    <dt>Auto-Waiting</dt>
+    <dd>
+      Playwright automatically waits for elements to be visible, enabled, stable (not animating), and receiving pointer events before performing actions like <code>click()</code> or <code>fill()</code>. No more explicit <code>sleep()</code> or flaky timeouts!
+    </dd>
+  </div>
+
+  <div class="term-card">
+    <dt>Assertions (<code>expect()</code>)</dt>
+    <dd>
+      Web-first assertions that automatically retry until the expected condition is met or the timeout is reached.
+      <pre><code>await expect(page.locator('.success-banner')).toBeVisible();
+await expect(page).toHaveURL(/dashboard/);</code></pre>
+    </dd>
+  </div>
+
+  <div class="term-card">
+    <dt>Test Fixtures (<code>test('{...}', async ({ page }) => ... )</code>)</dt>
+    <dd>
+      Built-in mechanisms to setup and teardown test environments (like <code>page</code>, <code>context</code>, <code>request</code>) cleanly and in parallel.
+    </dd>
+  </div>
+</body>
+</html>

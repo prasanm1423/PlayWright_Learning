@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2: Locators & Actions (TypeScript)</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --text: #1a1a1a;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --card-bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f172a;
+      --text: #f8fafc;
+      --accent: #3b82f6;
+      --border: #334155;
+      --card-bg: #1e293b;
+    }
+  }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; max-width: 700px; margin: 0 auto; padding: 1.5rem; }
+  h1 { font-size: 1.8rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+  h2 { font-size: 1.25rem; margin-top: 1.5rem; color: var(--accent); }
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin: 1rem 0; }
+  code { background: var(--border); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  pre { background: var(--card-bg); border: 1px solid var(--border); padding: 1rem; border-radius: 6px; overflow-x: auto; font-family: ui-monospace, monospace; }
+  .quiz { background: var(--card-bg); border: 2px solid var(--accent); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+  .answer { font-weight: bold; color: var(--accent); }
+  .ts { color: #0066cc; }
+</style>
+</head>
+<body>
+  <h1>Lesson 2: Locators & Actions (TypeScript)</h1>
+
+  <div class="card">
+    <p><strong>Goal:</strong> Master Playwright's locator strategy for finding and interacting with elements.</p>
+    <p><strong>Time:</strong> ~12 minutes</p>
+  </div>
+
+  <h2>All Locators Flow Through <code>page.locator()</code></h2>
+  <div class="card">
+    <pre><code>// Text selector
+const title = page.locator('text=Welcome');
+
+// CSS selector
+const submitBtn = page.locator('button[type="submit"]');
+
+// XPath selector
+const menu = page.locator('//nav/ul/li[3]');
+
+// Has-text
+const warning = page.locator('text=warning');
+
+// Nth occurrence
+const secondItem = page.locator('.item').nth(1);</code></pre>
+  </div>
+
+  <h2>Core Actions (All Auto-Waiting)</h2>
+  <div class="card">
+    <pre><code>// Click - waits for element to be stable & visible
+await page.locator('button#login').click();
+
+// Type - clears then types
+await page.locator('input[name="email"]').fill('user@example.com');
+
+// Check/uncheck
+await page.locator('input[type="checkbox"]').check();
+
+// Select option
+await page.locator('select').selectOption('option2');
+
+// Hover
+await page.locator('.tooltip-trigger').hover();</code></pre>
+  </div>
+
+  <h2>TypeScript Type Safety</h2>
+  <div class="card">
+    <p class="ts">Locator</code> is typed as <code>Locator</code> from Playwright:</p>
+    <pre><code>import { Locator } from '@playwright/test';
+
+const submitBtn: Locator = page.locator('button[type="submit"]');
+await submitBtn.click(); // TypeScript knows click() exists</code></pre>
+  </div>
+
+  <h2>Your Turn</h2>
+  <div class="quiz">
+    <p>Create a test that fills and submits a form:</p>
+    <pre><code>import { test } from '@playwright/test';
+
+test('fills out contact form', async ({ page }) => {
+  await page.goto('https://example.com/contact');
+
+  await page.locator('input[name="name"]').fill('John Doe');
+  await page.locator('input[name="email"]').fill('john@example.com');
+  await page.locator('textarea[name="message"]').fill('Hello!');
+  await page.locator('button[type="submit"]').click();
+
+  await page.locator('.success-message').waitFor();
+});</code></pre>
+  </div>
+
+  <h2>Common Patterns</h2>
+  <ul>
+    <li><strong>waitFor() vs expect():</strong> Use <code>waitFor()</code> for navigation, <code>expect()</code> for assertions</li>
+    <li><strong>.first(), .last(), .nth():</strong> Chainable positional selectors</li>
+    <li><strong>.isEnabled(), .isVisible():</strong> Query element state before acting</li>
+  </ul>
+
+  <h2>Quiz</h2>
+  <div class="quiz">
+    <p><strong>Which locator strategy is most reliable?</strong></p>
+    <p class="answer">Answer: Text content <code>'text=Submit'</code> for buttons, test IDs <code>'[data-testid="submit"]'</code> for anything critical. Avoid :nth-child() - layout changes break it.</p>
+  </div>
+
+  <div class="card">
+    <p>💡 <strong>Key Insight:</strong> One locator API solves 80% of selection needs. Let Playwright wait for you!</p>
+  </div>
+
+  <p><a href="file://./lessons/0001-playwright-getting-started.html">← Lesson 1</a> | <a href="file://./reference/0001-playwright-core-glossary.html">Glossary</a></p>
+  <p><a href="javascript:void(0)" onclick="alert('Next lesson: assertions and test organization')">Lesson 3: Assertions →</a></p>
+  <p><em>Questions? Ask me about locators!</em></p>
+</body>
+</html>
